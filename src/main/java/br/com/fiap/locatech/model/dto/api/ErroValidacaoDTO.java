@@ -1,4 +1,9 @@
 package br.com.fiap.locatech.model.dto.api;
 
-public record ErroValidacaoDTO() {
+import java.util.List;
+
+public record ErroValidacaoDTO(
+        List<String> erroList,
+        Integer status
+) {
 }

@@ -1,4 +1,4 @@
-package br.com.fiap.locatech.model.dto;
+package br.com.fiap.locatech.model.dto.api;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,6 +1,6 @@
-package br.com.fiap.locatech.repositories.veiculo;
+package br.com.fiap.locatech.repositories.pessoa;
 
-import br.com.fiap.locatech.entities.Veiculo;
+import br.com.fiap.locatech.entities.Pessoa;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -8,76 +8,70 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class VeiculoRepositoryImp implements VeiculoRepository {
+public class PessoaRepositoryImp implements PessoaRepository {
 
     private final JdbcClient jdbcClient;
 
-    public VeiculoRepositoryImp(JdbcClient jdbcClient) {
+    public PessoaRepositoryImp(JdbcClient jdbcClient) {
         this.jdbcClient = jdbcClient;
     }
 
     @Override
-    public Optional<Veiculo> buscarPorId(Long veiculoId) {
+    public Optional<Pessoa> buscarPorId(Long pessoaId) {
         return this.jdbcClient
-                .sql("SELECT * FROM veiculos WHERE veiculo_id = :veiculoId")
-                .param("veiculoId", veiculoId)
-                .query(Veiculo.class)
+                .sql("SELECT * FROM pessoas WHERE pessoa_id = :pessoaId")
+                .param("pessoaId", pessoaId)
+                .query(Pessoa.class)
                 .optional();
     }
 
     @Override
-    public List<Veiculo> buscarTodos(int size, int offset) {
+    public List<Pessoa> buscarTodos(int size, int offset) {
         return this.jdbcClient
-                .sql("SELECT * FROM veiculos ORDER BY veiculo_id DESC LIMIT :size OFFSET :offset ")
+                .sql("SELECT * FROM pessoas ORDER BY nome ASC LIMIT :size OFFSET :offset ")
                 .param("size", size)
                 .param("offset", offset)
-                .query(Veiculo.class)
+                .query(Pessoa.class)
                 .list();
     }
 
     @Override
-    public Integer salvar(Veiculo veiculo) {
+    public Integer salvar(Pessoa pessoa) {
         return this.jdbcClient
                 .sql(
-                        "INSERT INTO veiculos (marca, modelo, placa, ano, cor, valor_diaria) " +
-                                "VALUES (:marca, :modelo, :placa, :ano, :cor, :valor_diaria)"
+                        "INSERT INTO pessoas (nome, cpf, telefone, email) " +
+                                "VALUES (:nome, :cpf, :telefone, :email)"
                 )
-                .param("marca", veiculo.getMarca())
-                .param("modelo", veiculo.getModelo())
-                .param("placa", veiculo.getPlaca())
-                .param("ano", veiculo.getAno())
-                .param("cor", veiculo.getCor())
-                .param("valor_diaria", veiculo.getValorDiaria())
+                .param("nome", pessoa.getNome())
+                .param("cpf", pessoa.getCpf())
+                .param("telefone", pessoa.getTelefone())
+                .param("email", pessoa.getEmail())
                 .update();
     }
 
     @Override
-    public Integer atualizar(Veiculo veiculo, Long veiculoId) {
+    public Integer atualizar(Pessoa pessoa, Long pessoaId) {
         return this.jdbcClient
-                .sql("UPDATE veiculos SET " +
-                        "marca = :marca, " +
-                        "modelo = :modelo, " +
-                        "placa = :placa, " +
-                        "ano = :ano, " +
-                        "cor = :cor, " +
-                        "valor_diaria = :valor_diaria " +
-                        "WHERE veiculo_id = :veiculoId"
+                .sql("UPDATE pessoas SET " +
+                        "nome = :nome, " +
+                        "cpf = :cpf, " +
+                        "telefone = :telefone, " +
+                        "email = :email, " +
+                        "WHERE pessoa_id = :pessoaId"
                 )
-                .param("veiculoId", veiculoId)
-                .param("marca", veiculo.getMarca())
-                .param("modelo", veiculo.getModelo())
-                .param("placa", veiculo.getPlaca())
-                .param("ano", veiculo.getAno())
-                .param("cor", veiculo.getCor())
-                .param("valor_diaria", veiculo.getValorDiaria())
+                .param("pessoaId", pessoaId)
+                .param("nome", pessoa.getNome())
+                .param("cpf", pessoa.getCpf())
+                .param("telefone", pessoa.getTelefone())
+                .param("email", pessoa.getEmail())
                 .update();
     }
 
     @Override
-    public Integer deletar(Long veiculoId) {
+    public Integer deletar(Long pessoaId) {
         return this.jdbcClient
-                .sql("DELETE FROM veiculos WHERE veiculo_id = :veiculoId")
-                .param("veiculoId", veiculoId)
+                .sql("DELETE FROM pessoas WHERE pessoa_id = :pessoaId")
+                .param("pessoaId", pessoaId)
                 .update();
     }
 }

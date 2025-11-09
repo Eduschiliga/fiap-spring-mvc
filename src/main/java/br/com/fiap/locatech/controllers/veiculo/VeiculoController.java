@@ -1,4 +1,4 @@
-package br.com.fiap.locatech.controllers;
+package br.com.fiap.locatech.controllers.veiculo;
 
 import br.com.fiap.locatech.entities.Veiculo;
 import br.com.fiap.locatech.services.veiculo.VeiculoService;
@@ -10,7 +10,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/loca-tech/veiculos")
+@RequestMapping("api/loca-tech/v1/veiculos")
 public class VeiculoController {
     private final VeiculoService veiculoService;
 

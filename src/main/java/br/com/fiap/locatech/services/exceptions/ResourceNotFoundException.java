@@ -1,4 +1,4 @@
-package br.com.fiap.locatech.exceptions.customizadas;
+package br.com.fiap.locatech.services.exceptions;
 
 import lombok.Getter;
 

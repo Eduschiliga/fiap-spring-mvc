@@ -1,22 +1,20 @@
-package br.com.fiap.locatech.services;
+package br.com.fiap.locatech.services.veiculo;
 
 import br.com.fiap.locatech.entities.Veiculo;
+import br.com.fiap.locatech.services.exceptions.ResourceNotFoundException;
 import br.com.fiap.locatech.repositories.veiculo.VeiculoRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class VeiculoService {
     private final VeiculoRepository veiculoRepository;
-
-    public VeiculoService(VeiculoRepository veiculoRepository) {
-        this.veiculoRepository = veiculoRepository;
-    }
 
     public List<Veiculo> buscarTodos(int page, int size) {
         int offset = calcularOffset(page, size);
@@ -29,7 +27,7 @@ public class VeiculoService {
 
     public Veiculo buscarPorId(Long veiculoId) {
         return veiculoRepository.buscarPorId(veiculoId)
-                .orElseThrow(() -> new RuntimeException("Veículo #" + veiculoId + " não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Veículo #" + veiculoId + " não encontrado"));
     }
 
     public void salvar(Veiculo veiculo) {
@@ -50,7 +48,7 @@ public class VeiculoService {
 
     private void validarResultado(Long veiculoId, Integer resultado) {
         if (resultado == 0) {
-            throw new RuntimeException("Veículo não encontrado #" + veiculoId);
+            throw new ResourceNotFoundException("Veículo não encontrado #" + veiculoId);
         }
     }
 }

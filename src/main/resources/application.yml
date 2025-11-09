@@ -1,1 +1,25 @@
-spring.application.name=loca-tech
+spring:
+
+  application:
+    name: loca-tech
+
+  datasource:
+    url: jdbc:h2:mem:dblocatech
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+
+server:
+  port: 8145
+
+

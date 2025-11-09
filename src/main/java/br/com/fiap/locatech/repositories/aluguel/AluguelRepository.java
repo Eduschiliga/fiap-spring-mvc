@@ -1,19 +1,19 @@
-package br.com.fiap.locatech.repositories.pessoa;
+package br.com.fiap.locatech.repositories.aluguel;
 
-import br.com.fiap.locatech.entities.Pessoa;
+import br.com.fiap.locatech.entities.Aluguel;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface PessoaRepository {
-    Optional<Pessoa> buscarPorId(Long pessoaId);
+public interface AluguelRepository {
+    Optional<Aluguel> buscarPorId(Long aluguelId);
 
-    List<Pessoa> buscarTodos(int size, int offset);
+    List<Aluguel> buscarTodos(int size, int offset);
 
-    Integer salvar(Pessoa pessoa);
+    Integer salvar(Aluguel aluguel);
 
-    Integer atualizar(Pessoa pessoa, Long pessoaId);
+    Integer atualizar(Aluguel aluguel, Long aluguelId);
 
-    Integer deletar(Long pessoaId);
+    Integer deletar(Long aluguelId);
 
 }
